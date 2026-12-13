@@ -1,0 +1,29 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-022",
+  "summary": "Standardize declarative registry DSL cached CI refresh and publication busy routing",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-022/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/AUTONOMOUS_MERGE.md",
+    "docs/MERGE_EVENTS.md",
+    "docs/README.md",
+    "docs/decisions/account-scoped-registry-admission.md",
+    "docs/decisions/declarative-registry-dsl-and-ci-refresh.md",
+    "standard/merge-events.env"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

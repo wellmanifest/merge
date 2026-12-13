@@ -5,11 +5,11 @@
   "kind": "decision",
   "version": 1,
   "title": "Account-scoped and account-group default admission in the Validator registry",
-  "status": "proposed",
+  "status": "accepted",
   "owner": "wellmanifest/merge",
   "created": "2026-11-21",
-  "updated": "2026-11-21",
-  "review_after": "2026-12-05",
+  "updated": "2026-12-13",
+  "review_after": "2027-01-13",
   "source_revision": "04d5c4839277063c86bec2a40f71a4d8791c91f4",
   "affected_repositories": [
     "wellmanifest/merge",
@@ -17,6 +17,7 @@
   ],
   "evidence": [
     "repo://wellmanifest/merge/docs/AUTONOMOUS_MERGE.md",
+    "repo://wellmanifest/merge/docs/decisions/declarative-registry-dsl-and-ci-refresh.md",
     "repo://wellmanifest/merge/docs/decisions/owner-delegated-merge.md",
     "repo://wellmanifest/merge/standard/merge-rules.env"
   ]
