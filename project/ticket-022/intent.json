@@ -30,7 +30,7 @@
     "targetBranch": "main",
     "acceptedBaseSha": "4360cef1f329d96afa4df2784f5a9e8a28d05a37",
     "outcome": "Standardize declarative registry Rules DSL, SHA-256 advisory caching, CI-driven refresh-repo hooks, check-field reconciliation, and REGISTRY_DRIFT_DETECTED / PUBLICATION_REPOSITORY_BUSY merge events.",
-    "complexity": "S",
+    "complexity": "M",
     "estimatedMinutes": 30,
     "budgets": {
       "maxImplementationFiles": 6,
