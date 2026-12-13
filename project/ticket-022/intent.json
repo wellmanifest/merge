@@ -1,0 +1,89 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-022",
+  "summary": "Standardize declarative registry DSL cached CI refresh and publication busy routing",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-022/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/AUTONOMOUS_MERGE.md",
+    "docs/MERGE_EVENTS.md",
+    "docs/README.md",
+    "docs/decisions/account-scoped-registry-admission.md",
+    "docs/decisions/declarative-registry-dsl-and-ci-refresh.md",
+    "standard/merge-events.env"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "4360cef1f329d96afa4df2784f5a9e8a28d05a37",
+    "outcome": "Standardize declarative registry Rules DSL, SHA-256 advisory caching, CI-driven refresh-repo hooks, check-field reconciliation, and REGISTRY_DRIFT_DETECTED / PUBLICATION_REPOSITORY_BUSY merge events.",
+    "complexity": "M",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 6,
+      "maxAffectedComponents": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "Weakening MRG-MERGE-001 or allowing interactive-agent self-merge.",
+      "Treating advisory .subactor/cache/ files as a merge trust root."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Derive protected Validator registry entries from declarative Rules DSL + inspected CI contracts with SHA-256 advisory cache and incremental refresh-repo hooks, preserving invariant-safe check reconciliation and serialized PUBLICATION_REPOSITORY_BUSY / REGISTRY_DRIFT_DETECTED routing.",
+      "components": [
+        {
+          "name": "merge-standard-docs",
+          "paths": [
+            "docs/AUTONOMOUS_MERGE.md",
+            "docs/MERGE_EVENTS.md",
+            "docs/README.md",
+            "docs/decisions/account-scoped-registry-admission.md",
+            "docs/decisions/declarative-registry-dsl-and-ci-refresh.md"
+          ]
+        },
+        {
+          "name": "merge-event-dsl",
+          "paths": [
+            "standard/merge-events.env"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "git revert"
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 standard/conformance.py",
+          "python3 standard/cqrs_conformance.py",
+          "./project/governance-check.sh --base origin/main"
+        ],
+        "evidence": "Standard conformance, CQRS conformance, and CI governance gate exit 0 with 0 errors."
+      }
+    ]
+  }
+}

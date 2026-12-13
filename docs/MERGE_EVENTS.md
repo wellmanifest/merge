@@ -48,6 +48,7 @@ discard the unmerged work.
 | 99 | `SECRET_DETECTED` | A secret is in the diff or history. Removal is autonomous; rotation is the owner's out-of-band task. | `INTERACTIVE_AGENT` | `REMOVE_SECRET_REBUILD_BRANCH_AND_PUSH` | `CHANGES_REQUIRED` | `OWNER` |
 | 96 | `FOREIGN_DIRTY_CHECKOUT` | The primary checkout holds unknown or someone else's uncommitted work. | `INTERACTIVE_AGENT` | `PRESERVE_AND_USE_LINKED_WORKTREE` | `DRAFT` | `NONE` |
 | 92 | `REPOSITORY_NOT_ENROLLED` | The repository has no protected registry profile or OneDev verification profile. | `INTERACTIVE_AGENT` | `OPEN_ENROLLMENT_TICKETS_IN_VALIDATOR_AND_ONEDEV` | `AWAITING_ENROLLMENT` | `NONE` |
+| 90 | `REGISTRY_DRIFT_DETECTED` | Project CI checks or OneDev rules diverge from the DSL-compiled protected registry digest. | `INTERACTIVE_AGENT` | `RECOMPILE_REGISTRY_FROM_DSL_AND_OPEN_PR` | `AWAITING_ENROLLMENT` | `NONE` |
 | 88 | `INTENT_SCOPE_VIOLATION` | The diff leaves the ticket's `allowedPaths` or workstream ownership. | `INTERACTIVE_AGENT` | `RETURN_TO_PLAN_AND_AMEND_INTENT` | `REPLANNING` | `NONE` |
 | 86 | `BUDGET_EXCEEDED` | The diff exceeds the delivery budget (`GOV-BUDGET-001`). | `INTERACTIVE_AGENT` | `SPLIT_INTO_DEPENDENT_TICKETS` | `REPLANNING` | `NONE` |
 | 82 | `CHECKS_NOT_RUN` | Hosted required checks never executed (billing, spending limit, no runner). Not green and not failed. | `ONEDEV_AGENT` | `RUN_LOCAL_VERIFY_ON_EXACT_MERGE_RESULT` | `AWAITING_LOCAL_VERIFY` | `OWNER` |
@@ -62,6 +63,7 @@ discard the unmerged work.
 | 50 | `PR_OPENED` | The ticket branch is pushed and the pull request exists. | `INTERACTIVE_AGENT` | `REQUEST_AUTONOMOUS_MERGE` | `AWAITING_CHECKS` | `NONE` |
 | 46 | `STALE_PULL_REQUEST` | The pull request is older than the scanner's age bound. | `ONEDEV_AGENT` | `REBUILD_OR_DEFER_BY_INTENT_DELTA` | `AWAITING_CHECKS` | `NONE` |
 | 40 | `CHECKS_PENDING` | Required checks are queued or running at the exact head. | `VALIDATOR_AGENT` | `WAIT_FOR_EXACT_HEAD_CHECKS` | `AWAITING_CHECKS` | `NONE` |
+| 38 | `PUBLICATION_REPOSITORY_BUSY` | Another active publication lock holds the target repository during validator execution. | `VALIDATOR_AGENT` | `REQUEUE_AFTER_ACTIVE_PUBLICATION_LOCK` | `AWAITING_VALIDATOR` | `NONE` |
 | 34 | `HEAD_CHANGED` | The head moved while validation was running. | `VALIDATOR_AGENT` | `START_NEW_EXACT_HEAD_EPOCH` | `AWAITING_CHECKS` | `NONE` |
 | 32 | `BASE_ADVANCED` | The base branch advanced; the pull request still merges cleanly. | `VALIDATOR_AGENT` | `VERIFY_MERGE_RESULT_AGAINST_CURRENT_BASE` | `AWAITING_CHECKS` | `NONE` |
 | 24 | `VALIDATOR_UNAVAILABLE` | The Validator workflow cannot be dispatched or does not start. | `ONEDEV_AGENT` | `QUEUE_REDISPATCH_WITH_BACKOFF_AND_OPEN_INCIDENT` | `AWAITING_VALIDATOR` | `OWNER` |

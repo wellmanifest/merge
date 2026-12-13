@@ -158,6 +158,39 @@ They express different authority and must not be collapsed. Repository
 membership is code review; standing variables enable effects in an environment;
 the target ruleset decides what its protected branch accepts.
 
+## Declarative registry DSL, fingerprint cache, and CI-driven refresh
+
+Protected registries should be **compiled from a declarative Rules DSL**
+(`direct-pr-registry.rules.dsl`) rather than edited mechanically as a monolithic
+JSON map (see
+[`decisions/declarative-registry-dsl-and-ci-refresh.md`](decisions/declarative-registry-dsl-and-ci-refresh.md)):
+
+- **Rules DSL + advisory SHA-256 cache**: Compilers derive per-repository
+  check policies from account/group rules, explicit overrides, and inspected
+  project CI/OneDev contracts, caching compiled output under an ignored
+  `.subactor/cache/` directory keyed by the SHA-256 fingerprint of inputs. The
+  cache speeds up resolution and drift checks (`--check`), but never acts as a
+  merge trust root — deployed publication still verifies the protected pinned
+  registry digest fail-closed.
+- **Post-CI-generation incremental refresh**: Whenever CI workflows or OneDev
+  verification profiles are generated or modified in a repository, an
+  incremental `refresh-repo` hook recomputes that repository's policy slice;
+  mismatch against the committed registry raises `REGISTRY_DRIFT_DETECTED` so an
+  independent PR reconciles it proactively.
+- **Deterministic check-field reconciliation**: During compilation or override
+  application, `superseded_checks` must remain disjoint from `required_checks`,
+  `review_gated_checks` must remain a subset of
+  `APPROVAL_TRIGGERED_CHECKS ∩ required_checks`, and
+  `published_merge_status_producer` is preserved only when `onedev/local-verify`
+  is in `required_checks`.
+- **Auditability and serialization**: Intentional `scheduled_scan: false`
+  pauses (`respect_repository_scan=true`) must remain explicitly tracked so
+  account-level scans are never masked silently. Reconcilers should treat
+  `PUBLICATION_REPOSITORY_BUSY` as a bounded serialized retry (`REQUEUE_AFTER_ACTIVE_PUBLICATION_LOCK`),
+  react to both OneDev local-verify receipts and GitHub Actions check
+  completions (dual-source wakeup), and avoid parallel `project/TICKETS.md`
+  conflicts across concurrent PRs.
+
 ## Enablement checklist
 
 For each repository that should merge autonomously:
