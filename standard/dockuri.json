@@ -20,7 +20,129 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "ok",
+          "positiveDocuments",
+          "rejectionSurface",
+          "ruleProjection",
+          "dispositions",
+          "adversarialRejected",
+          "schemaDigest",
+          "grammarDigest",
+          "bindingsDigest",
+          "eventMatrix",
+          "cqrs"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "ok": {"type": "boolean"},
+          "positiveDocuments": {"type": "integer", "minimum": 0},
+          "rejectionSurface": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "ruleProjection": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "document",
+              "language",
+              "sourceRevision",
+              "validatorDigest",
+              "rulesDigest",
+              "parityCases"
+            ],
+            "properties": {
+              "document": {"type": "string"},
+              "language": {"type": "string"},
+              "sourceRevision": {"type": "string"},
+              "validatorDigest": {"type": "string"},
+              "rulesDigest": {"type": "string"},
+              "parityCases": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "dispositions": {"type": "array", "items": {"type": "string"}},
+          "adversarialRejected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["case", "code"],
+              "properties": {
+                "case": {"type": "string"},
+                "code": {"type": "string"}
+              }
+            }
+          },
+          "schemaDigest": {"type": "string"},
+          "grammarDigest": {"type": "string"},
+          "bindingsDigest": {"type": "string"},
+          "eventMatrix": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["document", "eventsDigest", "events", "rejectedMutations"],
+            "properties": {
+              "document": {"type": "string"},
+              "eventsDigest": {"type": "string"},
+              "events": {"type": "array", "items": {"type": "string"}},
+              "rejectedMutations": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "cqrs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema",
+              "ok",
+              "models",
+              "commands",
+              "queries",
+              "projections",
+              "events",
+              "errors",
+              "adversarialRejected",
+              "digests"
+            ],
+            "properties": {
+              "schema": {"type": "string"},
+              "ok": {"type": "boolean"},
+              "models": {"type": "integer", "minimum": 0},
+              "commands": {"type": "integer", "minimum": 0},
+              "queries": {"type": "integer", "minimum": 0},
+              "projections": {"type": "integer", "minimum": 0},
+              "events": {"type": "integer", "minimum": 0},
+              "errors": {"type": "integer", "minimum": 0},
+              "adversarialRejected": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["case", "code"],
+                  "properties": {
+                    "case": {"type": "string"},
+                    "code": {"type": "string"}
+                  }
+                }
+              },
+              "digests": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["operations", "events", "errors"],
+                "properties": {
+                  "operations": {"type": "string"},
+                  "events": {"type": "string"},
+                  "errors": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -38,7 +160,52 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "ok",
+          "models",
+          "commands",
+          "queries",
+          "projections",
+          "events",
+          "errors",
+          "adversarialRejected",
+          "digests"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "ok": {"type": "boolean"},
+          "models": {"type": "integer", "minimum": 0},
+          "commands": {"type": "integer", "minimum": 0},
+          "queries": {"type": "integer", "minimum": 0},
+          "projections": {"type": "integer", "minimum": 0},
+          "events": {"type": "integer", "minimum": 0},
+          "errors": {"type": "integer", "minimum": 0},
+          "adversarialRejected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["case", "code"],
+              "properties": {
+                "case": {"type": "string"},
+                "code": {"type": "string"}
+              }
+            }
+          },
+          "digests": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operations", "events", "errors"],
+            "properties": {
+              "operations": {"type": "string"},
+              "events": {"type": "string"},
+              "errors": {"type": "string"}
+            }
+          }
+        }
       }
     },
     {
@@ -58,7 +225,40 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "kind",
+          "candidateId",
+          "repository",
+          "shape",
+          "ref",
+          "baseRef",
+          "baseRevision",
+          "ahead",
+          "behind",
+          "authors",
+          "lastActivity",
+          "recoverable"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "kind": {"type": "string"},
+          "candidateId": {"type": "string"},
+          "repository": {"type": "string"},
+          "shape": {"type": "string"},
+          "ref": {"type": "string"},
+          "headRevision": {"type": ["string", "null"]},
+          "baseRef": {"type": "string"},
+          "baseRevision": {"type": "string"},
+          "ahead": {"type": "integer", "minimum": 0},
+          "behind": {"type": "integer", "minimum": 0},
+          "authors": {"type": "array", "items": {"type": "string"}},
+          "lastActivity": {"type": "string"},
+          "intent": {"type": ["string", "null"]},
+          "recoverable": {"type": "boolean"}
+        }
       }
     },
     {
