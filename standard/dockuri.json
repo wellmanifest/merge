@@ -1,0 +1,85 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-merge",
+  "repository": "https://github.com/wellmanifest/merge",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "merge_run_conformance",
+      "name": "merge_run_conformance",
+      "uri": "proc://wellmanifest-merge/conformance/run-all/v1",
+      "desc": "Run the built-in read-only merge decision and Env DSL conformance suite.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:run_all",
+      "tags": ["merge", "conformance", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "merge_run_cqrs_conformance",
+      "name": "merge_run_cqrs_conformance",
+      "uri": "proc://wellmanifest-merge/cqrs/conformance/run-all/v1",
+      "desc": "Run the built-in read-only CQRS merge contract conformance suite.",
+      "effects": ["read"],
+      "runtimeRef": "standard/cqrs_conformance.py:run_all",
+      "tags": ["merge", "cqrs", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "merge_validate_candidate",
+      "name": "merge_validate_candidate",
+      "uri": "proc://wellmanifest-merge/candidate/validate/v1",
+      "desc": "Validate a merge candidate document against the closed v1 contract.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/merge_contracts.py:validate_candidate",
+      "tags": ["merge", "candidate", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc"],
+        "properties": {
+          "doc": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "merge_canonical_digest",
+      "name": "merge_canonical_digest",
+      "uri": "proc://wellmanifest-merge/cqrs/canonical-digest/v1",
+      "desc": "Compute the deterministic canonical SHA-256 digest for a JSON value.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/cqrs_conformance.py:canonical_digest",
+      "tags": ["merge", "digest", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    }
+  ]
+}
