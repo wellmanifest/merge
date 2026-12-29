@@ -108,8 +108,72 @@ class MergeDockuriManifestTests(unittest.TestCase):
             digest = resolved["merge_canonical_digest"]({"a": 1})
             self.assertIsInstance(digest, str)
             self.assertTrue(digest.startswith("sha256:"))
+
+            schemas = {op["id"]: op["outputSchema"] for op in manifest["operations"]}
+            for op_id, schema in schemas.items():
+                self._assert_closed_output_schema(schema, op_id)
+            self._assert_matches_schema(conf_res, schemas["merge_run_conformance"], "conformance")
+            self._assert_matches_schema(cqrs_res, schemas["merge_run_cqrs_conformance"], "cqrs")
+            self._assert_matches_schema(validated, schemas["merge_validate_candidate"], "candidate")
+            self._assert_matches_schema(digest, schemas["merge_canonical_digest"], "digest")
         finally:
             sys.path[:] = original_path
+
+    def _assert_closed_output_schema(self, schema: dict, context: str) -> None:
+        self.assertIsInstance(schema, dict, context)
+        if "const" in schema or "enum" in schema:
+            return
+        schema_type = schema.get("type")
+        if schema_type == "object":
+            props = schema.get("properties")
+            additional = schema.get("additionalProperties")
+            if isinstance(props, dict) and props:
+                self.assertIs(additional, False, f"{context}: object must close extra keys")
+                for key, sub in props.items():
+                    self._assert_closed_output_schema(sub, f"{context}.{key}")
+            else:
+                self.assertIsInstance(additional, dict, f"{context}: bare object forbidden")
+                self._assert_closed_output_schema(additional, f"{context}.additionalProperties")
+        elif schema_type == "array":
+            items = schema.get("items")
+            self.assertIsInstance(items, dict, f"{context}: array items required")
+            self._assert_closed_output_schema(items, f"{context}.items")
+        elif isinstance(schema_type, list):
+            for entry in schema_type:
+                self.assertIn(entry, {"string", "integer", "number", "boolean", "null"}, context)
+        else:
+            self.assertIn(schema_type, {"string", "integer", "number", "boolean", "null"}, context)
+
+    def _assert_matches_schema(self, value: object, schema: dict, context: str) -> None:
+        schema_type = schema.get("type")
+        allowed = schema_type if isinstance(schema_type, list) else [schema_type]
+        if value is None:
+            self.assertIn("null", allowed, context)
+            return
+        if "boolean" in allowed and isinstance(value, bool):
+            return
+        if "integer" in allowed and type(value) is int:
+            return
+        if "string" in allowed and isinstance(value, str):
+            return
+        if "array" in allowed and isinstance(value, list):
+            for idx, item in enumerate(value):
+                self._assert_matches_schema(item, schema["items"], f"{context}[{idx}]")
+            return
+        if "object" in allowed and isinstance(value, dict):
+            props = schema.get("properties")
+            if isinstance(props, dict) and props:
+                required = set(schema.get("required", []))
+                self.assertTrue(required.issubset(value.keys()), f"{context}: missing required")
+                self.assertTrue(set(value.keys()).issubset(props.keys()), f"{context}: extra keys")
+                for key, item in value.items():
+                    self._assert_matches_schema(item, props[key], f"{context}.{key}")
+            else:
+                add_schema = schema["additionalProperties"]
+                for key, item in value.items():
+                    self._assert_matches_schema(item, add_schema, f"{context}.{key}")
+            return
+        self.fail(f"{context}: value {value!r} does not match {schema!r}")
 
 
 if __name__ == "__main__":
